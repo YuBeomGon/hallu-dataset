@@ -1,0 +1,36 @@
+paths:
+  input_audio_dir: data/raw/zeroth
+  noise_dir: data/raw/noises
+  out_wav_dir: data/processed/wav
+  out_manifest_dir: data/processed/manifests
+
+synthesis:
+  target_sr: 16000
+  crossfade_ms: 50
+  peak_norm_dbfs: -1.0
+  min_long_silence_ms: 1000
+  inserted_gap_ms: [400, 2500]          # Uniform
+  insertion_type_probs: {silence: 0.5, noise: 0.5}
+  snr_db: [5, 20]                        # noise일 때만
+  p_keep_natural: 0.4
+  p_replace_with_noise: 0.4
+  allow_triple: true
+  p_triple: 0.3
+
+labelling:
+  use_sil_token: true
+  sil_token: "<SIL>"
+  forbid_consecutive_sil: true
+  label_variant: "with_sil"              # "with_sil" | "no_sil"
+
+dpo:
+  chosen_variant: "with_sil"             # 지금은 chosen만 생성/사용
+
+split:
+  train_ratio: 0.98
+  valid_ratio: 0.02
+
+runtime:
+  seed: 1729
+  num_workers: 4
+  limit_per_split: null

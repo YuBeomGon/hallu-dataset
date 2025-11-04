@@ -1,0 +1,32 @@
+
+---
+
+# .pre-commit-config.yaml
+
+```yaml
+repos:
+  # 기본 정리: 공백/줄끝/대충 빠뜨린거 방지
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: mixed-line-ending
+      - id: debug-statements
+
+  # Ruff: lint + format (Black 대체 가능)
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.6.9
+    hooks:
+      - id: ruff
+        args: ["--fix"]
+      - id: ruff-format
+
+  # Jupyter 노트북 출력 제거(선택)
+  - repo: https://github.com/kynan/nbstripout
+    rev: 0.7.1
+    hooks:
+      - id: nbstripout
+        files: "\\.ipynb$"
