@@ -26,3 +26,6 @@
 ## 다음 단계
 - EDA에서 찾은 조건을 기반으로 대량 데이터 생성 파이프라인을 구현 (`src/hallu/...` 예정).
 - 생성된 샘플과 지표를 JSONL에 기록하고, 품질 필터링 기준을 정합니다.
+- 반복 실험 자동화 노트북:
+  - `notebooks/03_noise_gap_sweep.ipynb` — 노이즈를 중간 gap에 넣어 SNR 등을 랜덤 스위핑하며 `data/tmp/noise_gap_sweep/results.csv`에 지표를 수집.
+  - `notebooks/04_noise_tail_sweep.ipynb` — 발화 끝에 노이즈를 붙여 삽입형 환각을 스위핑하고 `data/tmp/noise_tail_sweep/results.csv`에 기록.

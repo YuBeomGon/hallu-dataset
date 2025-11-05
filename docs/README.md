@@ -13,6 +13,8 @@
 ## 핵심 노트북 및 스크립트
 - `notebooks/01_noise_selection_eda.ipynb`: 노이즈 필터링·RMS/VAD 조정 EDA.
 - `notebooks/02_audio_join_eda.ipynb`: 노이즈 삽입 gap 실험 및 전사 비교.
+- `notebooks/03_noise_gap_sweep.ipynb`: 노이즈를 중간 gap에 넣어 SNR/태그를 랜덤 스위핑하고 CSV(환각 지표)를 수집.
+- `notebooks/04_noise_tail_sweep.ipynb`: 발화 끝에 노이즈를 붙여 삽입형 환각을 대량 스위핑하고 CSV로 기록.
 - `notebooks/noise_utils.py`: 노이즈 필터링, 클립 추출, 레벨 보정 헬퍼 함수.
 - `scripts/datasets/export_zeroth.py`: Zeroth HF 데이터를 `data/processed/zeroth/...`에 정리.
 - `scripts/noise/add_vad_metadata.py`: 노이즈 카탈로그에 Silero VAD 기반 `speech_ratio_vad` 필드 추가.
