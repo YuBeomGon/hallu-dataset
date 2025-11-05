@@ -22,9 +22,9 @@
 - `notes`: 자유 텍스트(사용한 파라미터, 버전 등)
 
 ## Zeroth Raw Export ↔ 최종 메타 매핑
-Zeroth 원천을 덤프하는 스크립트가 생성하는 필드는 최종 `meta`에 아래와 같이 매핑됩니다.
+`scripts/datasets/export_zeroth.py`가 생성하는 필드는 최종 `meta`에 아래와 같이 매핑됩니다.
 
-| Zeroth JSONL 필드 (`export_zeroth_v2.py`) | 최종 메타 위치 | 설명 |
+| Zeroth JSONL 필드 (`export_zeroth.py`) | 최종 메타 위치 | 설명 |
 | --- | --- | --- |
 | `sample_id` | `meta.sample_id` | 최종 샘플 ID와 동일하게 유지 |
 | `audio_path` | `meta.source.audio_rel` (또는 `audio`에 큐잉 후 제거) | 원본 상대 경로 |
@@ -38,13 +38,9 @@ Zeroth 원천을 덤프하는 스크립트가 생성하는 필드는 최종 `met
 | `dataset` | `meta.source.dataset` | Hugging Face 데이터셋 경로 |
 | `index` | `meta.source.index` | split 내 인덱스 |
 | `source_id` | `meta.source.source_id` | Zeroth 예제 ID |
-| `leading_silence_sec` | `meta.vad.leading_sec` | VAD 선행 무음 |
-| `trailing_silence_sec` | `meta.vad.trailing_sec` | VAD 후행 무음 |
-| `leading_silence_samples` | `meta.vad.leading_samples` | 샘플 수 기준 |
-| `trailing_silence_samples` | `meta.vad.trailing_samples` | 샘플 수 기준 |
-| `vad_backend` | `meta.vad.backend` | 사용한 VAD 종류 |
+| `original_path` | `meta.source.original_path` | Hugging Face 캐시 상 경로 |
 
-`export_zeroth_raw_samples.py`(경량 버전)은 위 필드 중 `speaker_id`/`duration_sec`/`vad_*` 등이 없으므로, 후속 파이프라인에서 보완하거나 `meta.source`에 최소 필드만 채운 후 나머지는 가공 단계에서 채워야 합니다.
+추가 무음/VAD 통계는 후속 파이프라인에서 `meta.vad` 블록으로 채워야 합니다.
 
 ## 예시 레코드
 ```json

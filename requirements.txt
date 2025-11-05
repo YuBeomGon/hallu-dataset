@@ -1,1 +1,6 @@
 # Add Python dependencies for hallu dataset tooling here
+librosa
+matplotlib
+soundfile
+faster-whisper
+jiwer

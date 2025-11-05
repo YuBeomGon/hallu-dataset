@@ -26,7 +26,10 @@ data/raw/
 data/processed/
 assets/
 logs/
+data/*
 
 # Misc
 .DS_Store
 Thumbs.db
+
+

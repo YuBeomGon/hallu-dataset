@@ -5,8 +5,7 @@
 - 본 프로젝트에서는 **동일 화자**의 2–3개 발화를 선택하여 이어붙이며, 연결 지점에 `<SIL>`을 삽입한 라벨을 생성합니다.
 - **경로 규약**: `data/raw/zeroth/`에 정리합니다. (이전 코드/스크립트 재사용 권장)
 - **유의**: 라이선스/사용조건은 데이터셋을 따릅니다. 상용/연구 사용 가능 범위를 확인하세요.
-- **내보내기 구조**: `scripts/datasets/export_zeroth_raw_samples.py`는 `assets/zeroth/<split>/<split>_000123.wav` + `data/zeroth/raw_samples_<split>.jsonl`로 저장하며, 각 레코드는 `sample_id`, `audio_path`, `text`, `language`, `split`, `sr_hz`, `channels`, `dataset`, `index` 필드를 포함합니다.
-- **확장 스키마**: `scripts/datasets/export_zeroth_v2.py`는 `assets/zeroth_v2/<split>/spk_xxx/chap_xxx/<source_id>.wav` 구조를 사용하고 JSONL 한 레코드에 `sample_id`, `audio_path`, `text`, `speaker_id`, `chapter_id`, `split`, `sr_hz`, `channels`, `duration_sec`, `dataset`, `index`, `source_id`, `leading_silence_sec`, `trailing_silence_sec`, `leading_silence_samples`, `trailing_silence_samples`, `vad_backend` 값을 기록합니다. 모든 JSONL은 UTF-8/`ensure_ascii=False`로 저장해 한글 전사가 원문 그대로 유지됩니다.
+- **내보내기 구조**: `scripts/datasets/export_zeroth.py`는 `data/processed/zeroth/wav/<split>/spk_xxx/chap_xxx/<source_id>.wav` + `data/processed/zeroth/manifests/raw_samples_<split>.jsonl`을 생성하며, 레코드는 `sample_id`, `dataset`, `split`, `speaker_id`, `chapter_id`, `source_id`, `text`, `audio_path`, `sr_hz`, `channels`, `duration_sec`, `original_path` 필드를 포함합니다. 모든 JSONL은 UTF-8/`ensure_ascii=False`로 저장해 한글 전사가 원문 그대로 유지됩니다.
 
 ## Noise Sources
 - **경로 규약**: `data/raw/noises/`  
