@@ -28,6 +28,7 @@ python scripts/datasets/export_zeroth.py \
 ## 4. 자주 보는 오류
 - `datasets` 캐시 부족: `HF_DATASETS_CACHE` 환경 변수를 넓은 디스크로 설정
 - `soundfile` import 에러: 시스템에 libsndfile 설치 필요(Linux `sudo apt install libsndfile1` 등)
+- NumPy 2.0과 `numexpr`/`bottleneck` 충돌이 발생할 수 있습니다. `pip install \"numpy<2\"` 등으로 호환 버전을 사용하거나, 상세 대응은 `docs/troubleshooting.md` 참고.
 
 - 캐시 경로 변경 예시  
   ```bash

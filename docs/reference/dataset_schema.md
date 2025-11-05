@@ -40,7 +40,9 @@
 | `source_id` | `meta.source.source_id` | Zeroth 예제 ID |
 | `original_path` | `meta.source.original_path` | Hugging Face 캐시 상 경로 |
 
-추가 무음/VAD 통계는 후속 파이프라인에서 `meta.vad` 블록으로 채워야 합니다.
+추가 무음/VAD 통계는 후속 파이프라인에서 `meta.vad` 블록으로 채워야 합니다.  
+노이즈 카탈로그(`noise_catalog_with_vad.jsonl`) 필드는 `meta.noise`로 매핑합니다. 예)  
+`meta.noise = {"source": "demand", "path": "...", "tags": [...], "speech_ratio_vad": 0.012, "target_db": -20.0}`.
 
 ## 예시 레코드
 ```json

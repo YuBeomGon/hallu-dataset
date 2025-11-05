@@ -52,10 +52,20 @@ python scripts/noise/build_noise_catalog.py \
 
 ## 4. QA & 활용
 - 생성된 JSONL을 무작위 샘플링해 길이·태그·볼륨이 기대 범위인지 확인.
-- `docs/pipeline/noise_catalog.md`의 혼합 정책을 참고해 간극 삽입 모듈에 연결.
+- `docs/pipeline/noise_mixing_policy.md`의 혼합 정책을 참고해 간극 삽입 모듈에 연결.
 - 외부 공유 시 라이선스 조건을 다시 확인합니다.
 
-## 5. 자주 보는 오류
+## 5. Silero VAD 기반 음성 비율 추가 (선택)
+```bash
+python scripts/noise/add_vad_metadata.py \
+  --catalog data/processed/noise_catalog.jsonl \
+  --audio-root data/processed/noises_16k \
+  --output data/processed/noise_catalog_with_vad.jsonl
+```
+- `speech_ratio_vad`: Silero VAD로 계산한 음성 프레임 비율(0.0~1.0).  
+- 노이즈 선택 시 `max_speech_ratio` 조건으로 말소리가 섞인 샘플을 제외할 수 있습니다.
+
+## 6. 자주 보는 오류
 - `soundfile` ImportError → `libsndfile` 설치 필요.
 - 비정상/0길이 파일 → `--min-duration`으로 필터링하거나 소스에서 제거.
 - 태그 누락 → 입력 폴더 구조 재검토 또는 스크립트 옵션(`--tag-map`) 활용.

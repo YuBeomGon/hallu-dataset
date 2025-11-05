@@ -1,9 +1,20 @@
 # Hallu Dataset 문서 개요
 
-이 디렉터리는 환각(Hallucination) 데이터셋 구축을 위한 지식과 절차를 세 부분으로 정리합니다.
+이 디렉터리는 환각(Hallucination) 데이터셋 구축을 위한 지식과 절차를 단계별로 정리합니다.
 
-- `pipeline/`: 오디오 페어링, 간극 삽입, 노이즈 믹싱 등 파이프라인 설계 노트
-- `reference/`: 데이터 스키마, 소스, 지표 등 레퍼런스 명세
-- `howto/`: 스크립트 실행법과 실무 가이드
+## 구조
+- `data-prep/`: Zeroth/노이즈 원천 데이터를 다운로드·전처리·카탈로그화하는 절차(`zeroth_export.md`, `noise_catalog_prepare.md`, `add_vad_metadata.md`).
+- `pipeline/`: 이어붙이기·노이즈 믹싱 정책과 평가 지표(`audio_concatenation.md`, `noise_mixing_policy.md`, `hallucination_metrics.md`).
+- `experiments/`: 노이즈 EDA 및 갭 삽입 실험 노트북 요약(`noise_selection_eda.md`, `noise_gap_joining.md`).
+- `reference/`: 데이터 소스/스키마 등 불변 명세.
+- `production/`: (예정) 대량 데이터 생성/배포 절차.
+- `troubleshooting.md`: 자주 발생하는 이슈와 해결책.
 
-각 문서는 Step 1~3 진행 상황을 기반으로 작성되었으며, 추가 구현이 완료될 때마다 업데이트합니다. 빠른 현황은 `docs/STATUS.md`를 참고하세요.
+## 핵심 노트북 및 스크립트
+- `notebooks/01_noise_selection_eda.ipynb`: 노이즈 필터링·RMS/VAD 조정 EDA.
+- `notebooks/02_audio_join_eda.ipynb`: 노이즈 삽입 gap 실험 및 전사 비교.
+- `notebooks/noise_utils.py`: 노이즈 필터링, 클립 추출, 레벨 보정 헬퍼 함수.
+- `scripts/datasets/export_zeroth.py`: Zeroth HF 데이터를 `data/processed/zeroth/...`에 정리.
+- `scripts/noise/add_vad_metadata.py`: 노이즈 카탈로그에 Silero VAD 기반 `speech_ratio_vad` 필드 추가.
+
+전체 진행 현황은 `docs/STATUS.md`에서 확인하고, 문서 변경 시 이 README 링크도 함께 갱신해 주세요.
