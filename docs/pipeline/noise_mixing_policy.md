@@ -40,3 +40,14 @@
 - `meta.gap`에 **종류(type), 길이(ms), SNR(dB)**, 소스 파일 경로/오프셋을 기록합니다.
 - `meta.noise`에 노이즈 원천(`source`), 태그(`tags`), `speech_ratio_vad`, 적용한 타깃 RMS 등 세부 정보를 보존합니다.
 - `seed`로 난수 재현성을 보장합니다.
+
+## 5) Noise-bed 오버레이 파이프라인
+- **목표**: 하나의 Zeroth 발화를 앞뒤 여유(앞 2~5초, 뒤 5~10초)를 둔 노이즈 베드에 더해 Whisper가 “비음성” 구간을 말로 착각하도록 유도.
+- **구성**
+  - SNR: `configs/default.yaml`의 `mix.snr_range_db` (기본 10~15 dB)
+  - 헤드룸: `mix.headroom_db = -6`으로 믹싱 이전 스케일링, 결합 후 피크 자동 조정
+  - 클린 레퍼런스: `scripts/datasets/transcribe_zeroth_clean.py`로 생성한 JSONL 사용
+  - 후처리: `reverb`(pyroomacoustics)와 `packet_loss`(20 ms 프레임, 5~15% 손실)를 0.5 확률로 각각 적용
+- **실행**: `python -m src.sweep --config configs/default.yaml --iterations N`
+  - 결과는 `data/tmp/noise_bed_sweep/results.csv`에 저장되며, WER≥0.7이면 콘솔에 경고가 표시됨.
+  - CSV 필드에는 `reverb_*`, `packet_*`, `snr_*`, `tail_nonspeech_sec`, `wer_clean` 등이 포함되어 환각 케이스를 후속 분석할 수 있음.
