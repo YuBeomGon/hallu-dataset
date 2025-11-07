@@ -1,36 +1,40 @@
-paths:
-  input_audio_dir: data/raw/zeroth
-  noise_dir: data/raw/noises
-  out_wav_dir: data/processed/wav
-  out_manifest_dir: data/processed/manifests
+# Sweep configuration for noise bed + post-processing pipeline
 
-synthesis:
+manifest_path: data/processed/zeroth/manifests/raw_samples_train.jsonl
+noise_catalog_path: data/processed/noise_catalog_with_vad.jsonl
+clean_reference_path: data/processed/zeroth/manifests/clean_transcript_train.jsonl
+output_dir: data/tmp/noise_bed_sweep
+seed: 1729
+iterations: 100
+save_audio: true
+
+noise_filter:
+  source: aihub_130        # noise catalog source
+  subset: train            # use train split only
+  min_duration: 8.0        # ensure enough room for speech + margins
+  max_speech_ratio: 0.02   # keep samples with <=2% detected speech
+
+mix:
+  margin_start_range: [2.0, 5.0]   # seconds of noise before speech begins
+  tail_margin_range: [5.0, 10.0]   # seconds of noise remaining after speech end
+  snr_range_db: [10.0, 15.0]       # speech-to-noise SNR in dB
+  ducking_db: null                 # optional noise ducking during speech
   target_sr: 16000
-  crossfade_ms: 50
-  peak_norm_dbfs: -1.0
-  min_long_silence_ms: 1000
-  inserted_gap_ms: [400, 2500]          # Uniform
-  insertion_type_probs: {silence: 0.5, noise: 0.5}
-  snr_db: [5, 20]                        # noise일 때만
-  p_keep_natural: 0.4
-  p_replace_with_noise: 0.4
-  allow_triple: true
-  p_triple: 0.3
+  headroom_db: -6.0                # pre-mix headroom to avoid clipping
 
-labelling:
-  use_sil_token: true
-  sil_token: "<SIL>"
-  forbid_consecutive_sil: true
-  label_variant: "with_sil"              # "with_sil" | "no_sil"
+reverb:
+  apply_probability: 0.5          # 50% chance to apply room simulation
+  rt60_range: [0.4, 1.2]          # reverberation time (seconds)
+  wet_range: [0.25, 0.55]         # wet mix ratio for convolution reverb
+  room_presets:                   # room size presets in meters
+    - [5.0, 4.0, 2.8]
+    - [7.0, 5.0, 3.0]
+    - [10.0, 7.0, 3.5]
 
-dpo:
-  chosen_variant: "with_sil"             # 지금은 chosen만 생성/사용
-
-split:
-  train_ratio: 0.98
-  valid_ratio: 0.02
-
-runtime:
-  seed: 1729
-  num_workers: 4
-  limit_per_split: null
+packet_loss:
+  apply_probability: 0.5          # 50% chance to add packet loss artifacts
+  loss_rate_range: [0.05, 0.15]   # fraction of frames randomly dropped
+  modes: [mute, repeat, noise]    # replacement strategy per dropped frame
+  frame_ms: 20                    # packet size in ms
+  xfade_ms_range: [1, 5]          # crossfade window for smoother transitions
+  bandlimit: false                # optional telephone band-limit
